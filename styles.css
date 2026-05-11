@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+}
+header {
+    display: flex;
+    align-items: center;
+}
+
+header img {
+    width: 100px; /* Adjust the width as needed */
+    height: auto; /* Maintain aspect ratio */
+    margin-left: 10px; /* Push the logo to the right */
+}
+
+h1 {
+    margin: 0;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fdfdfd; /* Light gray background */
+    /* Add background image slideshow */
+    background-image: url('Gym\ 1.jpg'); /* Default background image */
+    background-size: cover;
+    background-position: center;
+    animation: slideshow 10s infinite alternate; /* Adjust duration as needed */
+}
+
+/* Define keyframes for slideshow animation */
+@keyframes slideshow {
+    0% {
+        background-image: url('Gym\ 1.jpg');
+    }
+    33% {
+        background-image: url('Gym\ 3.jpg');
+    }
+    66% {
+        background-image: url('Gym\ 7.jpg');
+    }
+    100% {
+        background-image: url('Gym\ 8.jpg');
+    }
+}
+
+header {
+    background-color: #343a40; /* Dark gray header */
+    color: #fff;
+    padding: 15px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav li {
+    margin: 0 10px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffd700; /* Yellow hover color */
+}
+
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#home {
+    background-color: #d4edda; /* Green background */
+}
+
+#workout {
+    background-color: #f8d7da; /* Red background */
+}
+
+#diet {
+    background-color: #cce5ff; /* Blue background */
+}
+
+#progress {
+    background-color: #fff3cd; /* Yellow background */
+}
+
+section h2 {
+    color: #343a40; /* Dark gray heading */
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+section p {
+    color: #555; /* Dark gray text */
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.button {
+    background-color: #dc3545; /* Red button */
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
+
+footer {
+    background-color: #343a40; /* Dark gray footer */
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    margin-top: auto;
+    border-top: 1px solid #fff;
+}
+
+
+

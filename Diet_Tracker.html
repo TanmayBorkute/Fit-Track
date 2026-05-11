@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit-Track Diet Tracker</title>
+    <link rel="icon" href="barbell.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('Gym 8.jpg'); /* Add your background image URL */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        .container {
+            margin: 20px auto;
+            width: 80%;
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        button {
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        #dietList {
+            border: 1px solid #ccc;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .delete-btn {
+            background-color: #ff6666;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fit-Track Diet Tracker</h1>
+        <nav>
+            <a href="allover Index.html">Home</a>
+            <a href="Workout plan.html">Workout Plans</a>
+            <a href="Diet_Tracker.html">Diet Tracker</a>
+            <a href="Progress_Tracker.html">Progress Tracker</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Diet Tracker</h2>
+        <form id="dietForm">
+            <label for="food">Food:</label>
+            <input type="text" id="food" name="food" required>
+            <label for="calories">Calories:</label>
+            <input type="number" id="calories" name="calories" required>
+            <button type="submit">Add</button>
+        </form>
+        <div id="dietList"></div>
+    </div>
+    <script>
+        document.getElementById('dietForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var foodInput = document.getElementById('food').value;
+            var caloriesInput = document.getElementById('calories').value;
+
+            if (foodInput && caloriesInput) {
+                var listItem = document.createElement('div');
+                listItem.innerHTML = '<strong>' + foodInput + '</strong> - ' + caloriesInput + ' calories';
+                
+                // Create delete button
+                var deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.onclick = function() {
+                    listItem.remove();
+                };
+
+                // Append delete button to the list item
+                listItem.appendChild(deleteBtn);
+
+                document.getElementById('dietList').appendChild(listItem);
+
+                // Clear input fields after adding
+                document.getElementById('food').value = '';
+                document.getElementById('calories').value = '';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

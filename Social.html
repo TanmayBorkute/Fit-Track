@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracking - Social Features</title>
+    <!-- Add favicon -->
+    <link rel="icon" href="barbell.png" type="image/x-icon">
+    <!-- Add favicon for mobile devices -->
+    <link rel="apple-touch-icon" href="instagram.png">
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            background-image: url('Gym 1.jpg');
+            background-size: cover; /* Ensure the background covers the entire viewport */
+            background-repeat: no-repeat; /* Prevent background from repeating */
+            /* Slideshow effect */
+            animation: slideshow 10s infinite;
+        }
+
+        @keyframes slideshow {
+            0% { background-image: url('Gym 1.jpg'); }
+            33% { background-image: url('Gym 2.jpg'); }
+            66% { background-image: url('Gym 4.jpg'); }
+            100% { background-image: url('Gym 9.jpg'); }
+        }
+        
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            position: relative; /* Added for positioning social icons */
+        }
+        
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        main {
+            padding: 20px;
+        }
+        
+        section {
+            margin-bottom: 30px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #333;
+        }
+        
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        /* Social Features Page Specific Styling */
+        .post {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-header h3 {
+            margin: 0;
+            cursor: pointer; /* Add cursor pointer for clickable title */
+        }
+
+        .post-content {
+            margin-top: 10px;
+        }
+
+        .post-footer {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .post-footer a {
+            text-decoration: none;
+            color: #333;
+            cursor: pointer; /* Add cursor pointer for clickable links */
+        }
+
+        .post-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hide the add post section initially */
+        #add-post {
+            display: none;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .social-icons img {
+            width: 30px; /* Adjust the size as needed */
+            height: auto;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fitness Tracking - Social Features</h1>
+        <nav>
+            <ul>
+                <li><a href="allover.html">Home</a></li>
+                <li><a href="#All-posts" onclick="showAllPosts()">All Posts</a></li>
+                <li><a href="#add-post" onclick="showAddPostForm()">Add Post</a></li>
+                <!-- Add more navigation links as needed -->
+            </ul>
+        </nav>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/share/EUpgQCDHb2muXHMr/?mibextid=qi2Omg" title="@TanmayBorkute"><img src="facebook.png" alt="Facebook"></a>
+            <a href="https://x.com/TanmayBorkute?t=y4BiXuADIxXKJk_FRDbmAQ&s=09" title="@TanmayBorkute"><img src="twitter_icon.png" alt="Twitter"></a>
+            <a href="https://www.instagram.com/tanmay.borkute?igsh=OTN6ODZuZHAzNWZj" title="@tanmay.borkute"><img src="instagram.png" alt="Instagram"></a>
+        </div>
+    </header>
+
+    <main>
+        <section id="add-post"> <!-- Initially hidden -->
+            <h2>Add New Post</h2>
+            <!-- Form to add a new post -->
+            <form>
+                <input type="text" id="post-title" placeholder="Enter post title">
+                <br>
+                <textarea id="post-content" rows="4" cols="50" placeholder="Write your post here..."></textarea>
+                <br>
+                <button type="button" onclick="addPost()">Post</button> <!-- Use type="button" to prevent form submission -->
+            </form>
+        </section>
+
+        <section id="my-posts">
+            <h2>My Posts</h2>
+            <!-- Display user's posts -->
+            <div class="post">
+                <div class="post-header">
+                    <h3 onclick="editTitle(this)">Post Title</h3>
+                    <span>Posted on April 8, 2024</span>
+                </div>
+                <div class="post-content">
+                    <p>The only bad workout is the one that didn't happen.</p>
+                </div>
+                <div class="post-footer">
+                    <a href="#" onclick="editPost(this)">Edit</a> | <a href="#" onclick="deletePost(this)">Delete</a>
+                </div>
+            </div>
+            <!-- Add more posts dynamically or fetch from a database -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Fit-Track. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showAllPosts() {
+            // Hide the add post section
+            document.getElementById('add-post').style.display = 'none';
+        }
+
+        function showAddPostForm() {
+            document.getElementById('add-post').style.display = 'block';
+        }
+
+        function addPost() {
+            var postTitle = document.getElementById('post-title').value;
+            var postContent = document.getElementById('post-content').value;
+            // Create elements for new post
+            var newPost = document.createElement('div');
+            newPost.className = 'post';
+            var postHeader = document.createElement('div');
+            postHeader.className = 'post-header';
+            var postTitleElem = document.createElement('h3');
+            postTitleElem.textContent = postTitle; // Set post title
+            postTitleElem.setAttribute('onclick', 'editTitle(this)'); // Make title editable
+            var postDate = document.createElement('span');
+            postDate.textContent = 'Posted on ' + new Date().toDateString();
+            var postContentDiv = document.createElement('div');
+            postContentDiv.className = 'post-content';
+            var postContentP = document.createElement('p');
+            postContentP.textContent = postContent;
+            var postFooter = document.createElement('div');
+            postFooter.className = 'post-footer';
+            var editLink = document.createElement('a');
+            editLink.textContent = 'Edit';
+            editLink.href = '#';
+            editLink.setAttribute('onclick', 'editPost(this)');
+            var deleteLink = document.createElement('a');
+            deleteLink.textContent = 'Delete';
+            deleteLink.href = '#';
+            deleteLink.setAttribute('onclick', 'deletePost(this)');
+            // Append elements to new post
+            postHeader.appendChild(postTitleElem);
+            postHeader.appendChild(postDate);
+            postContentDiv.appendChild(postContentP);
+            postFooter.appendChild(editLink);
+            postFooter.appendChild(document.createTextNode(' | '));
+            postFooter.appendChild(deleteLink);
+            newPost.appendChild(postHeader);
+            newPost.appendChild(postContentDiv);
+            newPost.appendChild(postFooter);
+            // Append new post to My Posts section
+            document.getElementById('my-posts').appendChild(newPost);
+            // Clear input fields and hide add post form
+            document.getElementById('post-title').value = '';
+            document.getElementById('post-content').value = '';
+            document.getElementById('add-post').style.display = 'none';
+        }
+
+        function editTitle(titleElement) {
+            var newTitle = prompt('Edit your post title:', titleElement.textContent);
+            if (newTitle !== null) {
+                titleElement.textContent = newTitle;
+            }
+        }
+
+        function editPost(link) {
+            var post = link.parentNode.parentNode;
+            var content = post.querySelector('.post-content p').textContent;
+            var newContent = prompt('Edit your post:', content);
+            if (newContent !== null) {
+                post.querySelector('.post-content p').textContent = newContent;
+            }
+        }
+
+        function deletePost(link) {
+            var confirmation = confirm('Are you sure you want to delete this post?');
+            if (confirmation) {
+                var post = link.parentNode.parentNode;
+                post.parentNode.removeChild(post);
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="icon" href="barbell.png" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Hide overflow to prevent scrollbar */
+            background: url('Gym 1.jpg') center/cover no-repeat fixed; /* Initial background image */
+            animation: slideshow 8s infinite; /* Slideshow animation */
+        }
+
+        @keyframes slideshow {
+            0% {
+                background-image: url('Gym 5.jpg');
+            }
+            33% {
+                background-image: url('Gym 6.jpg');
+            }
+            66% {
+                background-image: url('Gym 7.jpg');
+            }
+            100% {
+                background-image: url('Gym 8.jpg');
+            }
+            
+        }
+
+        form {
+            background-color: rgba(84, 191, 224, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center; /* Center align the "Login" heading */
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .create-account-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .password-container {
+            position: relative;
+            margin-bottom: 10px; /* Added margin bottom to separate inputs */
+        }
+
+        .show-password {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+        }
+
+        .show-password img {
+            width: 20px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <form id="loginForm" onsubmit="return validateForm()">
+        <h1>Login</h1>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <div class="password-container">
+            <input type="password" id="password" name="password" required>
+            <button type="button" class="show-password" onclick="togglePasswordVisibility()">
+                <img src="eye.png" alt="Show Password">
+            </button>
+        </div>
+        <input type="submit" value="Login">
+        <div class="create-account-link">
+            <span>Don't have an account? <a href="create_account.html">Register</a></span>
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            // You can implement your own validation logic here
+            // For simplicity, I'm checking if both fields are filled
+            if (username.trim() === "" || password.trim() === "") {
+                alert("Please fill in all fields.");
+                return false;
+            }
+
+            // Simulate authentication success, you'd replace this with your actual authentication logic
+            // For demonstration purposes, username is set to "user" and password is set to "password"
+            if (username === "user" && password === "password") {
+                alert("Login successful!");
+                return true; // Allow form submission
+            } else {
+                alert("Incorrect username or password.");
+                return false;
+            }
+        }
+
+        function togglePasswordVisibility() {
+            var passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+            } else {
+                passwordInput.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
